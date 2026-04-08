@@ -1,0 +1,7 @@
+{
+  "name": "student-monitoring-system-fixed",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
