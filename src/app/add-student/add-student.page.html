@@ -1,0 +1,81 @@
+<ion-content class="add-student-page">
+  <div class="add-student-container">
+    <div class="page-header">
+      <p class="eyebrow">Student Monitoring System</p>
+      <h1>Add Student</h1>
+      <p class="subtext">Enter the student details below.</p>
+    </div>
+
+    <div class="form-card">
+      <ion-item lines="none" class="custom-input">
+        <ion-input
+          label="Full Name"
+          labelPlacement="stacked"
+          placeholder="Enter full name"
+          [(ngModel)]="student.fullName">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input
+          label="Student ID"
+          labelPlacement="stacked"
+          placeholder="Enter student ID"
+          [(ngModel)]="student.studentId">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input
+          label="Course"
+          labelPlacement="stacked"
+          placeholder="Enter course"
+          [(ngModel)]="student.course">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input
+          label="Year Level"
+          labelPlacement="stacked"
+          placeholder="Enter year level"
+          [(ngModel)]="student.yearLevel">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input
+          label="Section"
+          labelPlacement="stacked"
+          placeholder="Enter section"
+          [(ngModel)]="student.section">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input
+          label="Status"
+          labelPlacement="stacked"
+          placeholder="Enter status"
+          [(ngModel)]="student.status">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        class="primary-btn"
+        (click)="saveStudent()"
+        [disabled]="isLoading">
+        {{ isLoading ? 'Saving...' : 'Save Student' }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        class="secondary-btn"
+        routerLink="/home">
+        Back to Dashboard
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

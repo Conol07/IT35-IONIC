@@ -1,0 +1,48 @@
+<ion-content class="students-page">
+  <div class="students-container">
+    <div class="page-header">
+      <p class="eyebrow">Student Monitoring System</p>
+      <h1>Student List</h1>
+      <p class="subtext">Search, review, and manage student records.</p>
+    </div>
+
+    <div class="list-card">
+      <ion-item lines="none" class="search-input">
+        <ion-input
+          placeholder="Search student by name"
+          [(ngModel)]="searchTerm"
+          (ionInput)="search()">
+        </ion-input>
+      </ion-item>
+
+      <div *ngIf="filteredStudents.length === 0" class="empty-state">
+        No student records found.
+      </div>
+
+      <div class="student-list" *ngIf="filteredStudents.length > 0">
+        <div class="student-card" *ngFor="let student of filteredStudents">
+          <div class="student-info">
+            <h2>{{ student.fullName }}</h2>
+            <p><strong>ID:</strong> {{ student.studentId }}</p>
+            <p><strong>Course:</strong> {{ student.course }}</p>
+            <p><strong>Year:</strong> {{ student.yearLevel }}</p>
+            <p><strong>Section:</strong> {{ student.section }}</p>
+            <p><strong>Status:</strong> {{ student.status }}</p>
+          </div>
+
+          <ion-button
+            fill="outline"
+            color="danger"
+            class="delete-btn"
+            (click)="deleteStudent(student.id)">
+            Delete
+          </ion-button>
+        </div>
+      </div>
+
+      <ion-button expand="block" fill="outline" class="back-btn" routerLink="/home">
+        Back to Dashboard
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

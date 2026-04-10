@@ -1,20 +1,33 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="dashboard-page">
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <p class="eyebrow">Student Monitoring System</p>
+      <h1>Dashboard</h1>
+      <p class="subtext">Manage student records with a clean and simple workspace.</p>
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <ion-card class="stats-card">
+      <ion-card-header>
+        <p class="card-label">Overview</p>
+        <ion-card-title>Total Students</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="stat-number">{{ totalStudents }}</div>
+      </ion-card-content>
+    </ion-card>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <div class="action-group">
+      <ion-button expand="block" class="primary-btn" routerLink="/add-student">
+        Add Student
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" class="secondary-btn" routerLink="/students">
+        View Students
+      </ion-button>
+
+      <ion-button expand="block" fill="clear" class="logout-btn" (click)="logout()">
+        Logout
+      </ion-button>
+    </div>
   </div>
 </ion-content>
